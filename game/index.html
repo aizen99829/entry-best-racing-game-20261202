@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo Circuit — Top-Down Racing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="hud">
+    <div class="hud-item"><span class="hud-label">SKOR</span><span id="hud-score" class="hud-value">0</span></div>
+    <div class="hud-item"><span class="hud-label">NYAWA</span><span id="hud-lives" class="hud-value hearts">♥♥♥</span></div>
+    <div class="hud-item"><span class="hud-label">PUTARAN</span><span id="hud-lap" class="hud-value">1</span></div>
+    <div class="hud-item"><span class="hud-label">RONDE</span><span id="hud-round" class="hud-value">1</span></div>
+    <div class="hud-item"><span class="hud-label">KECEPATAN</span><span id="hud-speed" class="hud-value">0 km/h</span></div>
+    <div class="hud-item"><span class="hud-label">WAKTU</span><span id="hud-time" class="hud-value">0:00.0</span></div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="640"></canvas>
+    <div id="toast"></div>
+
+    <div id="menu" class="overlay">
+      <h1>TURBO CIRCUIT</h1>
+      <p class="tagline">Balapan arcade top-down — salip lawan, selesaikan putaran, jangan menabrak!</p>
+      <div class="controls">
+        <div><kbd>↑</kbd><kbd>W</kbd> gas &nbsp; <kbd>↓</kbd><kbd>S</kbd> rem</div>
+        <div><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> belok</div>
+        <div><kbd>Spasi</kbd> boost &nbsp; <kbd>P</kbd> jeda</div>
+        <div>Mouse: tahan klik = gas, arahkan kursor untuk belok</div>
+      </div>
+      <button id="start-btn" type="button">MULAI BALAPAN</button>
+      <p class="hint">Skor naik saat menyalip lawan (+100) dan menyelesaikan putaran (+500).<br>
+      Nyawa berkurang saat menabrak pembatas atau lawan. Tiap putaran lawan makin cepat.</p>
+    </div>
+
+    <div id="gameover" class="overlay hidden">
+      <h1>GAME OVER</h1>
+      <p class="final-score">Skor akhir: <span id="final-score">0</span></p>
+      <p class="final-stats">Putaran diselesaikan: <span id="final-laps">0</span> &nbsp;•&nbsp; Waktu: <span id="final-time">0:00.0</span></p>
+      <button id="restart-btn" type="button">BALAPAN LAGI</button>
+      <p class="hint">atau tekan <kbd>Enter</kbd> / <kbd>R</kbd></p>
+    </div>
+
+    <div id="paused" class="overlay hidden">
+      <h1>JEDA</h1>
+      <p class="hint">Tekan <kbd>P</kbd> untuk lanjut balapan.</p>
+    </div>
+  </div>
+
+  <footer id="foot">
+    Turbo Circuit — entri make.fun "best-racing-game-20261202-2000" • Dibangun dengan HTML5 Canvas, tanpa dependensi.
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

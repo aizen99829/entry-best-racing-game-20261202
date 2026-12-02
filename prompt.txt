@@ -1,0 +1,35 @@
+Prompt build — entri make.fun "best-racing-game-20261202-2000" (Turbo Circuit)
+
+Bangun game balapan arcade 2D top-down yang digambar di HTML5 Canvas dan bisa
+dimainkan sungguhan di browser desktop, tanpa dependensi eksternal.
+
+Perilaku yang diminta:
+- Sirkuit tertutup dengan tikungan (bukan oval polos), terlihat utuh di layar.
+- Satu mobil pemain plus lima mobil lawan yang dikendalikan komputer dan
+  mengelilingi sirkuit; lawan harus terlihat saling menyalip dengan pemain.
+- Kontrol keyboard: panah atau WASD untuk gas/rem/belok, Spasi untuk boost,
+  P untuk jeda, Enter/R untuk mulai dan mulai ulang. Kontrol mouse: tahan
+  klik untuk gas dan arahkan kursor untuk belok.
+- HUD yang selalu terlihat: skor, nyawa, putaran (lap), ronde, kecepatan,
+  dan waktu. Skor naik saat menyalip lawan dan menyelesaikan putaran; nyawa
+  berkurang saat menabrak pembatas atau lawan; ronde berikutnya lebih sulit
+  (lawan lebih cepat, lebih banyak rintangan).
+- Layar game over menampilkan skor akhir dengan jelas plus cara memulai ulang.
+- Visual cerah dan kontras: trek dan mobil mudah dikenali, ada kesan
+  kecepatan (asap ban, percikan, garis gerak), HUD mudah dibaca, dan ada aksi
+  balapan yang terlihat di trek.
+- Game harus stabil: tidak crash, tidak macet di layar kosong, bisa dimainkan
+  sampai game over lalu dimulai ulang.
+
+Entrypoint:
+- main.ts (TypeScript, Node 22, hanya API bawaan Node): tanpa argumen menjadi
+  smoke check cepat yang memeriksa file game dan keluar 0 dalam < 10 detik;
+  dengan --serve menjalankan server HTTP lokal untuk folder game/ (dukung
+  --port). Modul pembantu ada di vendor/makefun-game.ts.
+- README.md memuat 3 badge make.fun di bagian atas, deskripsi, cara
+  menjalankan, kontrol, dan screenshot.
+- Screenshot: 3-4 PNG asli dari game yang benar-benar dijalankan di browser
+  headless (saat mulai, tengah balapan, putaran akhir, game over).
+
+Batasan: semua file di dalam repository ini; jangan push; jangan memakai
+token, API key, atau isi keypair apa pun.
